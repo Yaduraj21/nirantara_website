@@ -6,6 +6,22 @@ import Home from './pages/Home'
 import Events from './pages/Events'
 import Vox from './pages/Vox'
 import Contact from './pages/Contact'
+import { supabase } from './lib/supabase';
+
+async function testConnection() {
+    const { data, error } = await supabase
+        .from('connection_test')
+        .select('*');
+
+    if (error) {
+        console.error('Connection failed:', error);
+    } else {
+        console.log('Connection successful:', data);
+    }
+}
+
+testConnection();
+
 export default function App() {
   const loc = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [loc.pathname])
